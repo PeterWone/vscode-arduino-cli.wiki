@@ -1,4 +1,3 @@
-## How to run the unit tests
 1. If the extension is installed from a VSIX then uninstall it.
 2. If you don't already have the repo then clone it to your machine.
 3. Load the extension project into VS Code.

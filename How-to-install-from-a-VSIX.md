@@ -1,4 +1,4 @@
-1. Create a VSIX
+1. [Create a VSIX](How-to-create-a-VSIX)
 2. Switch to the extension pane and click the ellipsis (three dots) to drop the menu.
 
 ![menu](https://user-images.githubusercontent.com/5498936/97067517-54e4ef00-1601-11eb-83ef-7cd5eb61fcb6.png)

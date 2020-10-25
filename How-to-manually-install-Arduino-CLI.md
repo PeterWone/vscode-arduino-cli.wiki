@@ -16,4 +16,6 @@ Instructions for installing the CLI can be found at https://arduino.github.io/ar
    1. Browse to the extension settings for `Arduino-CLI` and find `Arduino CLI: Path`
    1. Supply the path you chose. Notice that this is the fully qualified file name, not the folder containing it.
 
+It is also a good idea to ensure the folder containing arduino-cli.exe is on the system path. However, this is not necessary for the extension to work and doing this does _not_ allow you to use the short form (just the exe name) in the extension settings.
+
 ![image](https://user-images.githubusercontent.com/5498936/97105229-091b6e00-1705-11eb-944e-434cbec23b6f.png)

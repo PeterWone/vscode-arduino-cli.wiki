@@ -143,7 +143,7 @@ Generally when you see this sort of output it means you have an older version of
 
 If you have a programmer you can at this point simply flash the bootloader and the firmware you specified would be installed. But if you had a programmer you could just program it using that. 
 
-So... if you have a programmer you can fix a problem that isn't a problem because you have a programmer... handy! More seriously, get a programmer. They're $5 from eBay.
+So... if you have a programmer you can fix a problem that isn't a problem because you have a programmer. Handy! But seriously, get a programmer. They're $5 from eBay.
 ```
 Sketch uses 9452 bytes (30%) of program storage space. Maximum is 30720 bytes.
 Global variables use 884 bytes (43%) of dynamic memory, leaving 1164 bytes for local variables. Maximum is 2048 bytes.

@@ -140,6 +140,10 @@ Error during Upload: programming error: uploading error: exit status 1
 
 ## Failure using serial
 Generally when you see this sort of output it means you have an older version of the bootloader running a different baudrate. You may have noticed from the sample output that `arduino-cli` is in turn using `avrdude` and astute users will no doubt want to know why there's no setting for baudrate. The answer (according to issues for arduino-cli) is that arduino-cli knows the correct baudrate based on the FQBN (fully qualified board name) you specified. When you choose a board in the extension you are effectively picking an FQBN from a list of boards. There is sometimes a nearly identical board name along the lines of `Nano (old)`, and you should choose this to get the baudrate for the old firmware.
+
+If you have a programmer you can at this point simply flash the bootloader and the firmware you specified would be installed. But if you had a programmer you could just program it using that. So... if you have a programmer you can fix a problem that isn't a problem because you have a programmer... handy!
+
+More seriously, get a programmer. They're $5 from eBay.
 ```
 Sketch uses 9452 bytes (30%) of program storage space. Maximum is 30720 bytes.
 Global variables use 884 bytes (43%) of dynamic memory, leaving 1164 bytes for local variables. Maximum is 2048 bytes.

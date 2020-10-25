@@ -1,3 +1,4 @@
+# Preparation
 > Automatic installation of arduino-cli is not yet implemented. In the interim you need to [do this manually](How-to-manually-install-Arduino-CLI).
 >
 > You must also provide the path to `arduino-cli.exe` in extension settings (see manual installation instructions).
@@ -31,3 +32,16 @@ When you open the INO file, `Compile` and `Deploy` commands should appear at top
 
 The Flash command will not appear until you specify a hardware programmer because you can't flash the bootloader without one. Notice that I have already selected the `USBasp` programmer in this snap.
 
+# Compile
+
+With the extension installed and an INO file open, click `Compile`. When the dust settles, you should see something similar to this.
+
+![image](https://user-images.githubusercontent.com/5498936/97105759-31a56700-1709-11eb-8fe7-68e43be0cedd.png)
+
+In the OUTPUT pane compilation results are displayed. In settings you can request verbose compiler output.
+
+# Deploy
+
+With the extension installed and an INO file open, click `Deploy`. 
+
+As for Compile results are displayed in the OUTPUT pane. Deploy results are always verbose because in addition to providing better feedback in a potentially slow operation, it allows the extension to detect failure/retry and abort instead of silently trying a sixty second operation ten times.

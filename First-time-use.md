@@ -1,4 +1,6 @@
 > Automatic installation of arduino-cli is not yet implemented. In the interim you need to [do this manually](How-to-manually-install-Arduino-CLI).
+>
+> You must also provide the path to `arduino-cli.exe` in extension settings (see manual installation instructions).
 
 When you open an arduino project that you have not previously opened with this extension, VS Code will look like the following illustration. **Look at the right hand end of the status bar.**
 

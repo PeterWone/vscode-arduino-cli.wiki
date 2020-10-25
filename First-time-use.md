@@ -48,7 +48,11 @@ Deploy compiles before it deploys. You don't need to compile first.
 
 With the extension installed and an INO file open, click `Deploy`. 
 
-As with `Compile`, results are displayed in the OUTPUT pane. Deploy results are always verbose because in addition to providing better feedback in a potentially slow operation, it allows the extension to detect failure/retry and abort instead of silently trying a sixty second operation ten times.
+As with `Compile`, results are displayed in the OUTPUT pane. 
+
+Deploy results are always verbose because in addition to providing better feedback in a potentially slow operation, the extension is supposed to detect failure/retry and abort instead of silently retrying ten times. (This _was_ working but is currently broken.)
+
+## Success using programmer
 
 Here is a sample successful deployment using a `USBasp` programmer.
 
@@ -117,4 +121,51 @@ Writing | ################################################## | 100% 6.16s
 avrdude: 9452 bytes of flash written
 
 avrdude done.  Thank you.
+```
+
+## Failure using programmer
+A failure looks similar when your programmer is connected to the computer but not to the board, but it ends like this.
+
+```
+avrdude: error: program enable: target doesn't answer. 1 
+avrdude: initialization failed, rc=-1
+         Double check connections and try again, or use -F to override
+         this check.
+
+
+avrdude done.  Thank you.
+
+Error during Upload: programming error: uploading error: exit status 1
+```
+
+## Failure using serial
+Generally when you see this sort of output it means you have an older version of the bootloader running a different baudrate. You may have noticed from the sample output that `arduino-cli` is in turn using `avrdude` and astute users will no doubt want to know why there's no setting for baudrate. The answer (according to issues for arduino-cli) is that arduino-cli knows the correct baudrate based on the FQBN (fully qualified board name) you specified. When you choose a board in the extension you are effectively picking an FQBN from a list of boards. There is sometimes a nearly identical board name along the lines of `Nano (old)`, and you should choose this to get the baudrate for the old firmware.
+```
+Sketch uses 9452 bytes (30%) of program storage space. Maximum is 30720 bytes.
+Global variables use 884 bytes (43%) of dynamic memory, leaving 1164 bytes for local variables. Maximum is 2048 bytes.
+"C:\Users\Peter\AppData\Local\Arduino15\packages\arduino\tools\avrdude\6.3.0-arduino17/bin/avrdude" "-CC:\Users\Peter\AppData\Local\Arduino15\packages\arduino\tools\avrdude\6.3.0-arduino17/etc/avrdude.conf" -v -V -patmega328p -carduino "-PCOM9" -b115200 -D "-Uflash:w:d:\Arduino\ArduinoPumpController\build\arduino.avr.nano/ArduinoPumpController.ino.hex:i"
+
+avrdude: Version 6.3-20190619
+         Copyright (c) 2000-2005 Brian Dean, http://www.bdmicro.com/
+         Copyright (c) 2007-2014 Joerg Wunsch
+
+         System wide configuration file is "C:\Users\Peter\AppData\Local\Arduino15\packages\arduino\tools\avrdude\6.3.0-arduino17/etc/avrdude.conf"
+
+         Using Port                    : COM9
+         Using Programmer              : arduino
+         Overriding Baud Rate          : 115200
+avrdude: stk500_getsync() attempt 1 of 10: not in sync: resp=0x0d
+avrdude: stk500_getsync() attempt 2 of 10: not in sync: resp=0x0a
+avrdude: stk500_getsync() attempt 3 of 10: not in sync: resp=0x44
+avrdude: stk500_getsync() attempt 4 of 10: not in sync: resp=0x45
+avrdude: stk500_getsync() attempt 5 of 10: not in sync: resp=0x46
+avrdude: stk500_getsync() attempt 6 of 10: not in sync: resp=0x45
+avrdude: stk500_getsync() attempt 7 of 10: not in sync: resp=0x52
+avrdude: stk500_getsync() attempt 8 of 10: not in sync: resp=0x52
+avrdude: stk500_getsync() attempt 9 of 10: not in sync: resp=0x45
+avrdude: stk500_getsync() attempt 10 of 10: not in sync: resp=0x44
+
+avrdude done.  Thank you.
+
+Error during Upload: uploading error: uploading error: exit status 1
 ```

@@ -27,4 +27,8 @@ export function installCore(coreName: string, install = true) {
   });
 ```
 
+An output channel looks like this in the VS Code UI.
+
+![image](https://user-images.githubusercontent.com/5498936/97122955-18d29b00-1775-11eb-9683-e597f4373e28.png)
+
 A weakness of this implementation is it doesn't give strong feedback. This operation can take a while and new users won't realise they need to wait for the "ready" message before they can expect to find their board in the quickpick list.
